@@ -10,3 +10,21 @@ platform-service:
       enabled: true
       provider: generic
       interval: 1m
+
+# Vertical Pod Autoscaler for the platform-service Deployment
+vpa:
+  enabled: false
+  updateMode: "Recreate" # Off | Initial | Recreate | InPlaceOrRecreate
+  # Minimum live replicas required before VPA evicts a pod
+  # minReplicas: 1
+  containerPolicy:
+    minAllowed:
+      cpu: 10m
+      memory: 64Mi
+    maxAllowed:
+      cpu: 500m
+      memory: 512Mi
+    controlledResources:
+      - cpu
+      - memory
+    controlledValues: RequestsAndLimits # or RequestsOnly

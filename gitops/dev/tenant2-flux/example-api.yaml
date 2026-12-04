@@ -15,6 +15,9 @@ spec:
         name: git-repository-tenant2
   values:
     environmentKey: tenant2-flux
+    vpa:
+      enabled: true
+      minReplicas: 1
     platform-service:
       replicaCount: 1
       image:
@@ -44,10 +47,10 @@ spec:
       resources:
         requests:
           cpu: 10m
-          memory: 64Mi
+          memory: 100Mi
         limits:
           cpu: 50m
-          memory: 128Mi
+          memory: 100Mi
       volumes:
         - name: tmp
           mountPath: "/tmp"

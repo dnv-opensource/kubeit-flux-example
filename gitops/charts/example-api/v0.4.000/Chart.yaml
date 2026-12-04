@@ -2,7 +2,7 @@
 apiVersion: v2
 description: Example API
 name: exampleapi
-version: 0.0.1
+version: 0.0.2
 dependencies:
   - name: platform-service
     version: 1.5.14

@@ -1,0 +1,25 @@
+{{- if .Values.vpa.enabled }}
+{{- $app := index .Values "platform-service" "app" }}
+{{- $fullname := ternary .Release.Name (printf "%s-%s" .Release.Name $app) (contains $app .Release.Name) | trunc 63 | trimSuffix "-" }}
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: {{ $fullname }}
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ $fullname }}
+  updatePolicy:
+    updateMode: {{ .Values.vpa.updateMode | quote }}
+    {{- with .Values.vpa.minReplicas }}
+    minReplicas: {{ . }}
+    {{- end }}
+  {{- with .Values.vpa.containerPolicy }}
+  resourcePolicy:
+    containerPolicies:
+      - containerName: {{ $app }}
+        {{- toYaml . | nindent 8 }}
+  {{- end }}
+{{- end }}
