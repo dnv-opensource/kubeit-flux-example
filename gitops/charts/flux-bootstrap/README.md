@@ -81,4 +81,3 @@ The main template file `all-manifests.tpl` includes the following section:
 1. Top-level Values: Captures values provided by KubeIT passed via ArgoCD
 2. Environment-Specific Values: Adjusts scope based on the environment (prod or nonprod)
 3. Sub-templates: Includes sub-templates such as gitRepository, kustomization, serviceMeshChartHelmRepository, imageAutomation and sshKeySecrets
-
