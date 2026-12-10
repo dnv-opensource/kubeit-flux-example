@@ -81,5 +81,3 @@ dev:
     clusterColour: dev033
     clusterSubdomain: dev033
     workloadIdentityClientId: 8e8c8d25-ccbe-4c50-a864-e0dc2046d46e
-    drWorkloadIdentityClientId: f657d26d-556c-4426-be94-3f40cc69a324
-
