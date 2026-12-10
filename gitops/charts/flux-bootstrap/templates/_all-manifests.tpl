@@ -21,8 +21,11 @@
 {{- /* Save values provided only at prod/nonprod level and defaults */}}
 {{- $fluxSshKeyVaultUrl := (.fluxSshKeyVaultUrl | default $values.fluxSshKeyVaultUrl) }}
 {{- $branch := (.branch | default $values.branch) }}
+{{- if and ($values.drShortRegion) (.drWorkloadIdentityClientId) }}
+{{- $workloadIdentityClientId := .drWorkloadIdentityClientId }}
+{{- else }}
 {{- $workloadIdentityClientId := .workloadIdentityClientId }}
-
+{{- end }}
 
 {{- /* Boolean defaults suck */}}
 {{- $defaultUseImageAutomation := (hasKey . "useImageAutomation" | ternary .useImageAutomation $values.useImageAutomation) }}
