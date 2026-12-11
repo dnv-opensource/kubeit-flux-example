@@ -7,6 +7,7 @@ metadata:
   namespace: {{ .namespace }}
 data:
   values.yaml: |-
+    workloadIdentityClientId: {{ .workloadIdentityClientId }}
     kubeit:
       env: {{ .prodOrNonprod }}
       region: {{ .region }}
@@ -16,5 +17,4 @@ data:
 {{- end }}
       clusterColour: {{ .clusterColour }}
       tenantName: {{ .tenantName }}
-      workloadIdentityClientId: {{ .workloadIdentityClientId }}
 {{- end }}
