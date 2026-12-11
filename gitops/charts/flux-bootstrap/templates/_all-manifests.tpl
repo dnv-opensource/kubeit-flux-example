@@ -21,11 +21,7 @@
 {{- /* Save values provided only at prod/nonprod level and defaults */}}
 {{- $fluxSshKeyVaultUrl := (.fluxSshKeyVaultUrl | default $values.fluxSshKeyVaultUrl) }}
 {{- $branch := (.branch | default $values.branch) }}
-{{- if and ($values.drShortRegion) (.drWorkloadIdentityClientId) }}
-{{- $workloadIdentityClientId := .drWorkloadIdentityClientId }}
-{{- else }}
-{{- $workloadIdentityClientId := .workloadIdentityClientId }}
-{{- end }}
+{{- $workloadIdentityClientId := default .workloadIdentityClientId .drWorkloadIdentityClientId }}
 
 {{- /* Boolean defaults suck */}}
 {{- $defaultUseImageAutomation := (hasKey . "useImageAutomation" | ternary .useImageAutomation $values.useImageAutomation) }}
@@ -38,14 +34,14 @@
   (eq (.clusterColour|default $values.clusterColour) $values.clusterColour)
 }}
 {{- $repoURL := print "ssh://" (.repoURL | default $values.repoURL) | replace "https://github.com" "git@github.com" | replace ":v3" "/v3" }}
-
+{{- $useWorkloadIdentityID := default .workloadIdentityClientId .drWorkloadIdentityClientId }}
 
 {{- /* Dictionary of required values for templates*/}}
 {{- $context := (dict
   "clusterColour" $values.clusterColour
   "tenantName" $tenantName
   "repoURL" $repoURL
-  "workloadIdentityClientId" .workloadIdentityClientId
+  "workloadIdentityClientId" $useWorkloadIdentityID
   "branch" (.branch | default $branch)
   "prodOrNonprod" $prodOrNonprod
   "shortRegion" $values.shortRegion
