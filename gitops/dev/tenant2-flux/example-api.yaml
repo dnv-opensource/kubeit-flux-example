@@ -13,6 +13,10 @@ spec:
       sourceRef:
         kind: GitRepository
         name: git-repository-tenant2
+  valuesFrom:
+    - kind: ConfigMap
+      name: parent-values
+      optional: true
   values:
     environmentKey: tenant2-flux
     vpa:
