@@ -48,6 +48,7 @@ clusterSubdomain: "nonprod002"
 clusterColour: "blue"
 ingressType: "internal"
 shortRegion: eus2
+drShortRegion: swc # optional
 tenantName: <tenant>
 targetRevision: main
 repoURL: <repoUrl>

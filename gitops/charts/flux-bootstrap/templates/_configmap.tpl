@@ -7,14 +7,15 @@ metadata:
   namespace: {{ .namespace }}
 data:
   values.yaml: |-
-    workloadIdentityClientId: {{ .workloadIdentityClientId }}
-    kubeit:
-      env: {{ .prodOrNonprod }}
-      region: {{ .region }}
-      shortRegion: {{ .shortRegion }}
-{{- if .drShortRegion }}
-      drShortRegion: {{ .drShortRegion }}
-{{- end }}
-      clusterColour: {{ .clusterColour }}
-      tenantName: {{ .tenantName }}
+    platform-service:
+      workloadIdentityClientId: {{ .workloadIdentityClientId }}
+      kubeit:
+        env: {{ .prodOrNonprod }}
+        region: {{ .region }}
+        shortRegion: {{ .shortRegion }}
+  {{- if .drShortRegion }}
+        drShortRegion: {{ .drShortRegion }}
+  {{- end }}
+        clusterColour: {{ .clusterColour }}
+        tenantName: {{ .tenantName }}
 {{- end }}
