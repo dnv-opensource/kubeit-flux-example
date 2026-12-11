@@ -82,3 +82,47 @@ The main template file `all-manifests.tpl` includes the following section:
 1. Top-level Values: Captures values provided by KubeIT passed via ArgoCD
 2. Environment-Specific Values: Adjusts scope based on the environment (prod or nonprod)
 3. Sub-templates: Includes sub-templates such as gitRepository, kustomization, serviceMeshChartHelmRepository, imageAutomation and sshKeySecrets
+
+## Parent values passed to platform-service chart
+
+Starting from version 0.4.0, the Flux Bootstrap Chart passes the following values to the platform-service chart as `parent-values` configMap:
+
+```yaml
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: parent-values
+  namespace: {{ .namespace }}
+data:
+  values.yaml: |-
+    platform-service:
+     // WorkLoad Indetity Client ID is set based on workloadIdentityClientId
+     // for DR scenario, if drShortRegion is setup and and drWorkloadIdentityClientId is set, then workloadIdentityClientId is set to drWorkloadIdentityClientId value
+      workloadIdentityClientId: {{ .workloadIdentityClientId }}
+      kubeit:
+        env: {{ .env }}
+        region: {{ .region }}
+        shortRegion: {{ .shortRegion }}
+        drShortRegion: {{ .drShortRegion }}
+        clusterColour: {{ .clusterColour }}
+        tenantName: {{ .tenantName }}
+```
+
+Usage of `parent-values` configMap in `kind:helmrelease`:
+
+```yaml
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: example-api
+  namespace: <tenant namespace>
+spec:
+...
+  valuesFrom:
+    - kind: ConfigMap
+      name: parent-values
+      optional: true         # do not fail if the configmap is not found
+```
+
+`spec.valuesFrom` has lower precedence than values defined in the HelmRelease `spec.values`.
