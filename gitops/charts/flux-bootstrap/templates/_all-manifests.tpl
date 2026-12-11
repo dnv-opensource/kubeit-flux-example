@@ -34,7 +34,7 @@
   (eq (.clusterColour|default $values.clusterColour) $values.clusterColour)
 }}
 {{- $repoURL := print "ssh://" (.repoURL | default $values.repoURL) | replace "https://github.com" "git@github.com" | replace ":v3" "/v3" }}
-{{- $useWorkloadIdentityID := default .workloadIdentityClientId .drWorkloadIdentityClientId }}
+{{- $useWorkloadIdentityID := default .workloadIdentityClientId .drWorkloadIdentityClientId | default $workloadIdentityClientId }}
 
 {{- /* Dictionary of required values for templates*/}}
 {{- $context := (dict
