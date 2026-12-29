@@ -5,5 +5,5 @@ name: exampleapi
 version: 0.0.2
 dependencies:
   - name: platform-service
-    version: 1.5.14
+    version: 1.5.16
     repository: "https://dnvgl.github.io/service-mesh-chart"
